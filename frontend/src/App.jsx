@@ -11,6 +11,11 @@ import PageLoader from "./components/PageLoader";
 import useAuthUser from "./hooks/useAuthUser";
 import Layout from "./components/Layout";
 import useThemeStore from "./store/useThemeStore";
+import Friends from "./pages/Friends";
+import { useAppStore } from "./store/useAppStore";
+import { useEffect } from "react";
+
+
 
 
 
@@ -19,6 +24,10 @@ const App = () => {
   const isAuthenticated = Boolean(authUser);
   const isOnboarded = authUser?.isOnboarded;
   const { theme, setTheme } = useThemeStore();
+  const { currentPage } = useAppStore();
+  useEffect(() => {
+    document.title = `LangLearn | ${currentPage}`;
+  }, [currentPage]);
 
 
   // if (isLoading) {
@@ -62,6 +71,14 @@ const App = () => {
             (<Navigate to={!isAuthenticated ? "/login" : "/onboarding"} />)
         } />
         <Route path="/onboarding" element={isAuthenticated ? (!isOnboarded ? (<OnboardingPage />) : <Navigate to="/" />) : (<Navigate to="/login" />)} />
+        <Route path="/friends/" element={
+          isAuthenticated && isOnboarded ?
+            (<Layout showSidebar={true}>
+              <Friends />
+            </Layout>)
+            :
+            (<Navigate to={!isAuthenticated ? "/login" : "/onboarding"} />)
+        } />
       </Routes>
       <Toaster />
     </div>

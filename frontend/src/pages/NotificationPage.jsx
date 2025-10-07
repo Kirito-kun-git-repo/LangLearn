@@ -1,8 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { acceptFriendRequest, getFriendRequests } from '../lib/api';
 import { BellIcon, ClockIcon, MessageSquareIcon, UserCheckIcon } from "lucide-react";
 import NoNotificationsFound from "../components/NoNotificationsFound";
+import { useAppStore } from '../store/useAppStore';
+
+
 
 const NotificationPage = () => {
   const queryClient = useQueryClient();
@@ -10,9 +13,14 @@ const NotificationPage = () => {
     queryKey: ['friendRequests'],
     queryFn: getFriendRequests
   })
+  const { setCurrentPage } = useAppStore();
+
+  useEffect(() => {
+    setCurrentPage("Notification");
+  }, []);
 
 
-  const {mutate:acceptRequestMutation, isPending } = useMutation({
+  const { mutate: acceptRequestMutation, isPending } = useMutation({
     mutationFn: acceptFriendRequest,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['friendRequests'] });

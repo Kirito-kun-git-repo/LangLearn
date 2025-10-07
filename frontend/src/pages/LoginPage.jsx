@@ -5,17 +5,26 @@ import { login } from '../lib/api';
 import { Link } from 'react-router';
 import { ShipWheelIcon } from "lucide-react";
 import useLogin from '../hooks/useLogin';
+import { useAppStore } from "../store/useAppStore";
+import { useEffect } from "react";
+
+
 const LoginPage = () => {
   const [loginData, setLoginData] = useState({
     email: "",
     password: "",
   });
-  const {loginMutation,isPending,error}=useLogin();
+  const { loginMutation, isPending, error } = useLogin();
   const handleLogin = (e) => {
     e.preventDefault();
     loginMutation(loginData);
 
   }
+  const { setCurrentPage } = useAppStore();
+
+  useEffect(() => {
+    setCurrentPage("Login");
+  }, []);
 
   return (
     <div
@@ -29,7 +38,7 @@ const LoginPage = () => {
           <div className="mb-4 flex items-center justify-start gap-2">
             <ShipWheelIcon className="size-9 text-primary" />
             <span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary  tracking-wider">
-              Streamify
+              LangLearn
             </span>
           </div>
 

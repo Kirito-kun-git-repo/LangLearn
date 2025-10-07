@@ -23,6 +23,8 @@ import CallButton from '../components/CallButton';
 import useThemeStore from '../store/useThemeStore';
 import { THEMES } from '../constants';
 const STREAM_API_KEY = import.meta.env.VITE_STREAM_API_KEY;
+import { useAppStore } from "../store/useAppStore";
+
 
 
 
@@ -30,6 +32,11 @@ const STREAM_API_KEY = import.meta.env.VITE_STREAM_API_KEY;
 const Chatpage = () => {
   const { id: targetUserId } = useParams();
   const { theme, setTheme } = useThemeStore();
+  const { setCurrentPage } = useAppStore();
+
+  useEffect(() => {
+    setCurrentPage("Chat");
+  }, []);
 
   const [chatClient, setChatClient] = useState(null);
   const [channel, setChannel] = useState(null);

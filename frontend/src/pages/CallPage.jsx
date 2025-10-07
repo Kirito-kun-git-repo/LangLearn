@@ -18,6 +18,9 @@ import {
 import "@stream-io/video-react-sdk/dist/css/styles.css";
 import toast from "react-hot-toast";
 import PageLoader from "../components/PageLoader";
+import { useAppStore } from "../store/useAppStore";
+
+
 
 const STREAM_API_KEY = import.meta.env.VITE_STREAM_API_KEY;
 
@@ -26,6 +29,11 @@ const CallPage = () => {
   const [client, setClient] = useState(null);
   const [call, setCall] = useState(null);
   const [isConnecting, setIsConnecting] = useState(true);
+  const { setCurrentPage } = useAppStore();
+
+  useEffect(() => {
+    setCurrentPage("Call");
+  }, []);
 
   const { authUser, isLoading } = useAuthUser();
 
